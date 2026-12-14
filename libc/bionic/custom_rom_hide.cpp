@@ -38,6 +38,19 @@
 #include <private/android_filesystem_config.h>
 #include <private/bionic_lock.h>
 
+// Newer statx() mask bits may be absent from the kernel UAPI headers this
+// tree ships. Define them as no-ops so the capture mask still compiles; the
+// corresponding fields simply are not captured.
+#ifndef STATX_SUBVOL
+#define STATX_SUBVOL 0U
+#endif
+#ifndef STATX_WRITE_ATOMIC
+#define STATX_WRITE_ATOMIC 0U
+#endif
+#ifndef STATX_DIO_READ_ALIGN
+#define STATX_DIO_READ_ALIGN 0U
+#endif
+
 #define HIDE_MEMFD_TAG "mf"
 #define HIDE_MEMFD_NAME_PREFIX HIDE_MEMFD_TAG ":"
 #define HIDE_MEMFD_LINK_PREFIX "/memfd:" HIDE_MEMFD_TAG ":"
